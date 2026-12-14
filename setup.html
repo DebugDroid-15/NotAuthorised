@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotAuthorised — Face Setup</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0a0b0e;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #14171f;
+      border: 1px solid #262b38;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    p {
+      margin: 0 0 20px;
+      color: #9ca3af;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #050608;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2b3140;
+      margin-bottom: 16px;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    .status {
+      min-height: 22px;
+      font-size: 14px;
+      color: #93c5fd;
+      margin-bottom: 18px;
+    }
+    .status.ok { color: #6ee7b7; }
+    .status.err { color: #fca5a5; }
+    button {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Register Your Face</h1>
+    <p>
+      Your face data is converted into local numerical descriptors and stored only on this device.
+      No photos or video leave your browser.
+    </p>
+    <div class="video-wrap">
+      <video id="video" autoplay muted playsinline></video>
+    </div>
+    <div id="status" class="status">Loading local face models...</div>
+    <button id="enrollBtn" disabled>Enroll Face</button>
+    <div class="note">Look directly at the camera in good lighting. 3 quick samples will be captured.</div>
+  </div>
+
+  <script src="lib/face-api.js"></script>
+  <script src="config.js"></script>
+  <script src="face-helper.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>
